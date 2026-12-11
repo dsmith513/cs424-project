@@ -1,5 +1,9 @@
 # Assignment 4 · Passenger explorer
 
+The project follows passenger movement in one observed Metra car per trip between Cary and Chicago OTC. The final sample covers 50 trips on 25 weekdays, September 21–October 23, 2026. Open the explorer directly in a browser. [Final interface](index.html)
+
+**Submission sections** · [Evaluation-driven refinement](#evaluation-driven-refinement) · [Task 2 findings](#task-2--passenger-findings) · [Task 3 project evolution](#task-3--project-evolution) · [Task 4 development-and-contribution record](#task-4--development-and-contributions)
+
 ## Evaluation-driven refinement
 
 Ten participants used both the static overview and the interactive route profile in Assignment 3. The times and scores below come from those sessions. Both examples revisit inbound train 638 using the same ten observed trips in the final interface. [Assignment 3 evaluation](../Assignment-3.md#task-3-conducting-the-evaluation) · [Participant task records](../evaluation/evaluation-results.csv) · [Open the final explorer](index.html)
@@ -19,3 +23,61 @@ Ten participants used both the static overview and the interactive route profile
 **After.** I kept the train filter and added **Compare stops** beneath the route profile. With **All weekdays** selected, stop A at Palatine shows a median of **13.5** passengers and stop B at Jefferson Park shows **44.5**. The readout gives **+31 passengers**, calculated as B minus A. The A and B markers identify those same stations on the chart. Highlighting a dated trip adds its observed load while the comparison continues to use the selected group’s medians. [Final route profile](index.html#profile-title)
 
 ![The earlier profile shows the train 638 median as a line across the stops. The final comparison prints the two station medians and their signed difference of +31 passengers.](figures/stop-medians.png)
+
+## Task 2 · Passenger findings
+
+Each trip contributes one observation to a service median. A *trip peak* is the highest recorded load aboard the car on the observed segment. The findings below use the explorer’s station bars, route profiles, dated trip table and service comparisons. The cross-trip counts and within-week calculations can also be reproduced from the repository root with `python -B assignment-4/summarize_findings.py`. [Calculation script](summarize_findings.py) · [Stop observations](../data/processed/passenger-stops.csv) · [Trip summaries](../data/processed/trip-summary.csv)
+
+### 1. Palatine led outbound exits on both trains, with a larger share on the evening express
+
+**Question and process.** Was the large number of people getting off at Palatine a recurring pattern on both outbound services? I chose **Outbound**, compared 627 and 655 with **All weekdays**, and selected Palatine in **Station activity**. I then opened each date in **Dated trip table** and compared Palatine’s exit count with the highest count at any other served stop on that trip. To measure concentration, I divided total exits at Palatine by all recorded exits on that service through Cary.
+
+| Outbound train | Trips | Median exits at Palatine per trip | Sole highest / tied highest | Palatine’s share of observed exits |
+| --- | ---: | ---: | ---: | ---: |
+| 627 · 12:35 PM non-express | 15 | 7 | 12 / 3 | 101 of 442 (22.9%) |
+| 655 · 5:15 PM express | 10 | 15 | 10 / 0 | 154 of 391 (39.4%) |
+
+**Finding and limits.** Palatine ranked first or tied for first on all 25 outbound trips. On the evening express it accounted for nearly two in five exits across the sampled rides. Palatine was the first stop after Chicago on 655. Riders on 627 had several earlier opportunities to leave. Departure time and stopping pattern both differ, and the observer identified busy Palatine exits as especially difficult to count. Passengers who continued beyond Cary are outside the exit denominator. [Collection notes](../Assignment-1.md#task-2-pilot-and-data-collection)
+
+![Station activity on outbound 655 across ten trips. Median exits were 15 at Palatine, 10 at Barrington, 7.5 at Fox River Grove and 7 at Cary.](figures/palatine-exits.png)
+
+### 2. Arrival load understated the peak on every inbound 640 trip
+
+**Question and process.** How closely did the number arriving at Chicago OTC represent the busiest point on an inbound trip? For each inbound train, I read **First peak stop** and **Peak** in the dated table, highlighted each trip, then inspected its Chicago OTC point. I subtracted that trip’s arrival load from its own peak. This pairs the two measurements from the same car on the same date.
+
+| Inbound train | First observed peak locations | Arrivals equal to the trip peak | Median peak minus arrival (range) |
+| --- | --- | ---: | ---: |
+| 640 · express | Des Plaines on 11 trips, Jefferson Park on 4 | 0 of 15 | 3 passengers (1–5) |
+| 638 · non-express | Irving Park on 9 trips, Clybourn on 1 | 7 of 10 | 0 passengers (0–2) |
+
+**Finding and limits.** Both services first reached their peaks before the terminal. Train 638 often carried that load through arrival. Train 640 consistently arrived below its peak. On October 21, for example, 640 reached 32 at Des Plaines and arrived with 27. The blue all-weekday medians at those stations were 38 and 36. Subtracting those group values would miss the five-passenger drop on that particular trip. The terminal value is a calculated arrival count before unloading. These peaks describe the observed car and the portion of the route from Cary.
+
+![Train 640 on October 21. The orange dated profile peaks at 32 at Des Plaines and ends at 27 at Chicago OTC. The blue markers label group medians.](figures/inbound-arrival.png)
+
+### 3. The express service had a lower median peak inbound and a higher one outbound in all five weeks
+
+**Question and process.** Did express trips consistently carry more people? I read **Service comparison** within each direction, keeping all sampled weekdays. I compared both total boardings per trip and the maximum aboard at once. To see whether a single week drove the result, I grouped the dated table entries by the Monday of their observation week and recalculated each service’s medians within that week.
+
+| Direction | Train and departure | Sampled weekdays | Trips | Median total boardings | Median trip peak |
+| --- | --- | --- | ---: | ---: | ---: |
+| Inbound | 640 express · 8:24 AM | Mon/Wed/Fri | 15 | 33 | 38 |
+| Inbound | 638 non-express · 7:54 AM | Tue/Thu | 10 | 47.5 | 46 |
+| Outbound | 655 express · 5:15 PM | Tue/Thu | 10 | 41.5 | 41.5 |
+| Outbound | 627 non-express · 12:35 PM | Mon/Wed/Fri | 15 | 32 | 30 |
+
+**Finding and limits.** Across the five weeks, the express median peak was **8 passengers lower inbound** and **11.5 higher outbound**. The direction of each peak difference held in every individual week, with inbound differences from −16 to −3 and outbound differences from +3.5 to +16.5. Boardings tell a slightly different story. In the week of October 5, outbound 655 had a higher median peak than 627 (37.5 vs. 34) even though its median total boardings were slightly lower (37.5 vs. 38). Riders can board after others have left. Each weekly median represents only two or three rides, and comparing within a week still leaves the trains on different weekdays and at different hours.
+
+### 4. The weekday with the wider spread depended on the train
+
+**Question and process.** Did Tuesday or Thursday reliably have more variable peak loads? Trains 638 inbound and 655 outbound were observed on the same ten dates. For each train I compared the two rows of **Weekday peak ranges**, then inspected individual peaks to see how much a single trip influenced the range.
+
+| Train | Tuesday peaks in date order | Tuesday median / range | Thursday peaks in date order | Thursday median / range |
+| --- | --- | ---: | --- | ---: |
+| 638 inbound | 50, 52, 38, 45, 46 | 46 / 14 | 44, 46, 46, 48, 51 | 46 / 7 |
+| 655 outbound | 42, 41, 39, 40, 44 | 41 / 5 | 44, 40, 36, 43, 48 | 43 / 12 |
+
+**Finding and limits.** Train 638 had the same median peak on both days despite twice the range on Tuesday. On 655, Thursday had the wider range. Selecting the Tuesday peak of 38 on 638 identified the October 6 trip. As a sensitivity check, the other four Tuesday peaks span 45–52, a range of 7, equal to Thursday’s. All five Tuesdays are included in the finding. With five observations per day, the extremes can change the weekday ranking substantially. [Weekday comparison in the explorer](index.html#weekday-title)
+
+### Unresolved question · Does hybrid work reduce Friday ridership?
+
+The original weekday question was motivated by hybrid commuting. On inbound 640, median trip peaks were 37 on Monday, 38 on Wednesday and 39 on Friday. These observations give little support to a Friday dip on that particular train. The study recorded one car per ride, and the same service was observed on only three weekdays. The workbook contains no passenger work schedules or trip purposes. Establishing a connection to hybrid work would need repeated counts for comparable departures and cars across weekdays, together with an independent measure of work attendance. [Original question and rationale](../Assignment-1.md#task-3-data-description-and-domain-questions)
