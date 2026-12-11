@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172940">
+  <title>Passenger explorer · Rail Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="passenger-data.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="explorer.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-train" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="15" rx="3"/><path d="M6 11.5h12M12 4v7.5M8.5 18.5 6 22m9.5-3.5L18 22M8 20h8"/><path d="M8.5 15h1m5 0h1"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M7.5 3.5v4m9-4v4m-13 3.5h17M8 14.5h2m3 0h2"/></symbol>
+      <symbol id="i-in" viewBox="0 0 24 24"><path d="M5 12h13m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M19 12H6m6 6-6-6 6-6"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 5v5h5M4 10a8 8 0 1 1 .9 7.5"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M8.5 6H16a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h7.5"/></symbol>
+      <symbol id="i-peak" viewBox="0 0 24 24"><path d="M3 18 9 9l4 5 4-9 4 13"/><path d="M3 21h18"/></symbol>
+      <symbol id="i-board" viewBox="0 0 24 24"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M3 12h12m-4-4 4 4-4 4"/></symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m-1-8h12m-4-4 4 4-4 4"/></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4 4-4-4 4-4"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 10v9"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-train"/></svg></span>Rail Atlas</div>
+      <div class="line-id"><span class="route-swatch" aria-hidden="true"></span>UP–NW</div>
+      <span class="line-name">Union Pacific Northwest</span>
+      <nav class="view-nav" aria-label="Jump to an analysis"><a href="#profile-title">Route &amp; stations</a><a href="#weekday-title">Weekday peaks</a><a href="#services-title">Services</a></nav>
+      <button type="button" class="notes-button" id="open-notes"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Data notes</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <div><h1>Passenger explorer</h1><p>Boardings, exits and passenger loads in one Metra car between Cary and Chicago OTC.</p></div>
+      <div class="window"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><span>Observation window</span><strong id="window-dates"></strong></div></div>
+    </header>
+    <noscript>Enable JavaScript to explore the passenger observations.</noscript>
+    <section class="filters" aria-label="Explore a subset of trips">
+      <fieldset class="direction"><legend>Direction</legend>
+        <div class="segment" id="direction">
+          <button type="button" data-direction="Inbound" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-in"/></svg>Inbound</button>
+          <button type="button" data-direction="Outbound" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>Outbound</button>
+        </div>
+      </fieldset>
+      <div class="field"><label for="train">Train service</label><select id="train"></select></div>
+      <div class="field"><label for="weekday">Weekday</label><select id="weekday"></select></div>
+      <div class="field"><label for="trip">Highlight trip</label><select id="trip"></select></div>
+      <button type="button" class="reset" id="reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+    </section>
+
+    <section class="metrics" aria-label="Summary of filtered trips">
+      <div class="metric"><div class="metric-title">Trips in view<svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></div><div class="metric-value"><strong id="trip-count"></strong><span id="trip-total"></span></div></div>
+      <div class="metric"><div class="metric-title">Median trip peak<svg class="icon" aria-hidden="true"><use href="#i-peak"/></svg></div><div class="metric-value"><strong id="median-peak"></strong><span>passengers</span></div></div>
+      <div class="metric"><div class="metric-title">Median boardings<svg class="icon" aria-hidden="true"><use href="#i-board"/></svg></div><div class="metric-value"><strong id="median-boardings"></strong><span>per trip</span></div></div>
+      <div class="metric"><div class="metric-title">Median observed exits<svg class="icon" aria-hidden="true"><use href="#i-exit"/></svg></div><div class="metric-value"><strong id="median-exits"></strong><span>per trip</span></div></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel profile-panel" aria-labelledby="profile-title">
+        <div class="panel-head">
+          <div><h2 id="profile-title" tabindex="-1">Route load profile</h2><p id="profile-scope"></p></div>
+          <label class="switch"><input type="checkbox" id="trip-lines"><span class="switch-track" aria-hidden="true"></span>Trip lines</label>
+        </div>
+        <div class="legend" aria-label="Route chart legend">
+          <span><i class="line-key"></i>Median load</span><span><i class="band-key"></i>Middle 50%</span>
+          <span id="reference-key" hidden><i class="reference-key"></i>All-weekday median</span>
+          <span id="individual-key" hidden><i class="individual-key"></i>Individual trips</span>
+          <span id="trip-key" hidden><i class="trip-key"></i><span id="trip-key-text"></span></span>
+        </div>
+        <div class="profile-frame" id="profile-frame">
+          <svg id="profile" role="group" aria-label="Passenger load by station. Use left and right arrow keys to explore stops, and Enter to set stop A."></svg>
+          <div class="tooltip" id="route-tooltip" role="tooltip" hidden></div>
+        </div>
+        <div class="comparison">
+          <div class="comparison-head"><h3><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>Compare stops</h3><span>Median passengers aboard</span></div>
+          <div class="compare-grid">
+            <div class="stop-slot"><label for="stop-a"><span class="letter a">A</span>Stop A</label><select id="stop-a"></select><div><output id="value-a"></output> <span>aboard</span></div></div>
+            <div class="stop-slot"><label for="stop-b"><span class="letter b">B</span>Stop B</label><select id="stop-b"></select><div><output id="value-b"></output> <span>aboard</span></div></div>
+            <div class="difference"><span>Difference (B − A)</span><output id="difference" aria-live="polite"></output><small>passengers</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel activity-panel" aria-labelledby="activity-title">
+        <div class="panel-head"><div><h2 id="activity-title">Station activity</h2><p id="activity-scope"></p></div></div>
+        <div class="station-key" aria-hidden="true"><span>Station</span><span class="station-scale" id="station-scale"></span><span><i class="board-key"></i>On</span><span><i class="exit-key"></i>Off</span></div>
+        <div class="station-list" id="stations" role="group" aria-label="Boardings and exits by station, in travel order"></div>
+        <p class="station-hint">Select a station in either chart to set stop A.</p>
+      </section>
+
+      <section class="panel weekday-panel" aria-labelledby="weekday-title">
+        <div class="panel-head"><div><h2 id="weekday-title">Weekday peak ranges</h2><p id="weekday-scope"></p></div></div>
+        <div class="table-scroll">
+          <table class="weekday-table"><caption class="sr-only">Trip peaks in date order and their range by weekday</caption>
+            <thead><tr><th scope="col">Weekday</th><th scope="col">Trips</th><th scope="col">Trip peaks</th><th scope="col">Min–max</th><th scope="col">Range</th></tr></thead>
+            <tbody id="weekdays"></tbody>
+          </table>
+        </div>
+        <p class="table-hint">Choose a weekday to filter the charts or a peak to trace that trip.</p>
+        <details class="trip-register" id="trip-register">
+          <summary><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Dated trip table<svg class="icon disclosure" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="table-scroll register-scroll">
+            <table><caption class="sr-only">Every dated peak on the selected service, across all weekdays</caption><thead><tr><th scope="col">Date</th><th scope="col">Weekday</th><th scope="col">Boardings</th><th scope="col">Peak</th><th scope="col">First peak stop</th></tr></thead><tbody id="trip-rows"></tbody></table>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel services-panel" aria-labelledby="services-title">
+        <div class="panel-head"><div><h2 id="services-title">Service comparison</h2><p id="services-scope"></p></div></div>
+        <div id="services"></div>
+        <p class="service-note">Each train was sampled at a fixed departure time on specific weekdays.</p>
+      </section>
+    </div>
+    <p class="sr-only" id="selection-status" role="status"></p>
+  </main>
+
+  <dialog id="notes" aria-labelledby="notes-title">
+    <div class="notes-head"><h2 id="notes-title">Data notes</h2><form method="dialog"><button class="icon-button" aria-label="Close data notes" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <div class="notes-body">
+      <h3>Observation window</h3>
+      <p id="notes-coverage"></p>
+      <p>Counts come from the car the observer rode between Cary and Chicago OTC. Train, direction, departure time and weekday follow the observer’s commute schedule. Service comparisons describe those sampled trips.</p>
+      <h3>Reading the route</h3>
+      <p>Load is the number aboard after a served stop. Inbound trips start with the passengers already aboard before Cary. Chicago OTC shows the inbound arrival load before passengers leave. Boarding and exit counts at that checkpoint are unavailable. For outbound trips, boardings at Chicago OTC are calculated from downstream movements and the passengers remaining after Cary.</p>
+      <p>Skipped stops are omitted. A recorded zero means the train stopped and nobody made that movement. Stop numbers restart on each service, so the explorer groups observations by station name. The line connects measured locations in travel order. All services share a passenger scale, and the band spans the 25th to 75th percentiles at each location.</p>
+      <h3>Comparing observations</h3>
+      <p>The top summary takes the median of each trip-level measure. The route profile computes a separate median at each location for the selected train and weekday. Highlighting a date overlays that trip, marks its first peak and switches station activity to its counts. The two-stop comparison continues to show the group medians.</p>
+      <p>Weekday range is the largest trip peak minus the smallest. Both the weekday overview and the dated peak table keep every sampled weekday on the selected train in view. Service comparisons use all sampled weekdays within the chosen direction.</p>
+      <h3>How the explorer evolved</h3>
+      <p>The first assignment’s field notes distinguished boarding and exiting at a station from the load carried to the next stop. The second assignment turned those questions into paired bars and a route profile with a median and a band for the middle half of trips.</p>
+      <p>In Assignment 3, comparing weekday ranges took 139.7 seconds on average in the interactive view and 100.0 seconds with the static peak table. Each interactive attempt used 6–10 date selections. The final table keeps both weekdays visible on train 638, with a peak range of 14 passengers on Tuesday and 7 on Thursday. <a href="figures/weekday-peaks.png">See the weekday comparison before and after.</a></p>
+      <p>For the two-stop task, the interactive profile took 85.5 seconds on average and the static overview took 119.4 seconds. One participant identified the higher-load stop on train 638 and estimated a difference of 36 passengers. The final profile keeps the train filter and labels both medians, 13.5 at Palatine and 44.5 at Jefferson Park, along with their difference of 31 passengers. <a href="figures/stop-medians.png">See the stop comparison before and after.</a></p>
+      <p class="source-note">The explorer uses <code>passenger-stops.csv</code> and <code>trip-summary.csv</code> from <code>data/processed/</code>. Refresh the offline data with <code>python assignment-4/build_data.py</code> from the repository root.</p>
+    </div>
+  </dialog>
+</body>
+</html>
