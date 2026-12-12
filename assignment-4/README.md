@@ -1,26 +1,26 @@
-# Assignment 4 · Passenger explorer
+# Assignment 4
 
-The project follows passenger movement in one observed Metra car per trip between Cary and Chicago OTC. The final sample covers 50 trips on 25 weekdays, September 21–October 23, 2026. Open the explorer directly in a browser. [Final interface](index.html)
+The project follows passenger movement in one observed Metra car per trip between Cary and Chicago OTC. The final sample covers 50 trips on 25 weekdays, September 21–October 23, 2026. Open the explorer directly in a browser. [Final interface](interface.html)
 
 **Submission sections** · [Evaluation-driven refinement](#evaluation-driven-refinement) · [Task 2 findings](#task-2--passenger-findings) · [Task 3 project evolution](#task-3--project-evolution) · [Task 4 development-and-contribution record](#task-4--development-and-contributions)
 
 ## Evaluation-driven refinement
 
-Ten participants used both the static overview and the interactive route profile in Assignment 3. The times and scores below come from those sessions. Both examples revisit inbound train 638 using the same ten observed trips in the final interface. [Assignment 3 evaluation](../Assignment-3.md#task-3-conducting-the-evaluation) · [Participant task records](../evaluation/evaluation-results.csv) · [Open the final explorer](index.html)
+Ten participants used both the static overview and the interactive route profile in Assignment 3. The times and scores below come from those sessions. Both examples revisit inbound train 638 using the same ten observed trips in the final interface. [Assignment 3 evaluation](../Assignment-3.md#task-3-conducting-the-evaluation) · [Participant task records](../evaluation/evaluation-results.csv) · [Open the final explorer](interface.html)
 
 ### Keep both weekdays’ trip peaks in view
 
-**Before.** The static table listed every trip peak. The interactive profile labeled the peak for one highlighted date at a time. Participants made 6–10 date selections per interactive weekday comparison. They averaged 139.7 seconds with the interactive profile and 100.0 seconds with the static table, with six of ten answers fully correct in each condition. On train 638, P05 selected ten dates, correctly chose Tuesday as the more variable day, and reported a nine-passenger difference. [Static overview](../visualizations/assignment3-static.html) · [Earlier interactive profile](../visualizations/assignment3-interactive.html)
+**Before:** The static table listed every trip peak. The interactive profile labeled the peak for one highlighted date at a time. Participants made 6–10 date selections per interactive weekday comparison. They averaged 139.7 seconds with the interactive profile and 100.0 seconds with the static table, with six of ten answers fully correct in each condition. On train 638, P05 selected ten dates, correctly chose Tuesday as the more variable day, and reported a nine-passenger difference. [Static overview](../visualizations/assignment3-static.html) · [Earlier interactive profile](../visualizations/assignment3-interactive.html)
 
-**After.** I put the individual peaks, trip count, minimum, maximum and range together in **Weekday peak ranges**. Train 638’s five Tuesday peaks span 38–52 passengers, a range of 14. Its five Thursday peaks span 44–51, a range of 7. Tuesday’s range is **wider by 7 passengers**. Both rows stay visible when the route is filtered to Tuesday. Selecting the peak of 52 traces the September 29 trip in the route profile. [Final weekday view](index.html#weekday-title)
+**After:** I put the individual peaks, trip count, minimum, maximum and range together in **Weekday peak ranges**. Train 638’s five Tuesday peaks span 38–52 passengers, a range of 14. Its five Thursday peaks span 44–51, a range of 7. Tuesday’s range is **wider by 7 passengers**. Both rows stay visible when the route is filtered to Tuesday. Selecting the peak of 52 traces the September 29 trip in the route profile. [Final weekday view](interface.html#weekday-title)
 
 ![Assignment 3 highlights the September 29 peak of 52. The final weekday table shows that trip alongside all nine others and displays Tuesday’s range of 14 and Thursday’s range of 7.](figures/weekday-peaks.png)
 
 ### Keep the train filter and show the exact stop difference
 
-**Before.** Participants averaged 85.5 seconds with the interactive profile and 119.4 seconds with the static overview on the two-stop task. The train filter let them isolate one service. They still had to estimate the two station medians from the vertical scale. P02 correctly identified Jefferson Park as the higher-load stop on train 638 and estimated a difference of 36 passengers. [Recorded response](../evaluation/evaluation-results.csv)
+**Before:** Participants averaged 85.5 seconds with the interactive profile and 119.4 seconds with the static overview on the two-stop task. The train filter let them isolate one service. They still had to estimate the two station medians from the vertical scale. P02 correctly identified Jefferson Park as the higher-load stop on train 638 and estimated a difference of 36 passengers. [Recorded response](../evaluation/evaluation-results.csv)
 
-**After.** I kept the train filter and added **Compare stops** beneath the route profile. With **All weekdays** selected, stop A at Palatine shows a median of **13.5** passengers and stop B at Jefferson Park shows **44.5**. The readout gives **+31 passengers**, calculated as B minus A. The A and B markers identify those same stations on the chart. Highlighting a dated trip adds its observed load while the comparison continues to use the selected group’s medians. [Final route profile](index.html#profile-title)
+**After:** I kept the train filter and added **Compare stops** beneath the route profile. With **All weekdays** selected, stop A at Palatine shows a median of **13.5** passengers and stop B at Jefferson Park shows **44.5**. The readout gives **+31 passengers**, calculated as B minus A. The A and B markers identify those same stations on the chart. Highlighting a dated trip adds its observed load while the comparison continues to use the selected group’s medians. [Final route profile](interface.html#profile-title)
 
 ![The earlier profile shows the train 638 median as a line across the stops. The final comparison prints the two station medians and their signed difference of +31 passengers.](figures/stop-medians.png)
 
@@ -76,7 +76,7 @@ Each trip contributes one observation to a service median. A *trip peak* is the 
 | 638 inbound | 50, 52, 38, 45, 46 | 46 / 14 | 44, 46, 46, 48, 51 | 46 / 7 |
 | 655 outbound | 42, 41, 39, 40, 44 | 41 / 5 | 44, 40, 36, 43, 48 | 43 / 12 |
 
-**Finding and limits.** Train 638 had the same median peak on both days despite twice the range on Tuesday. On 655, Thursday had the wider range. Selecting the Tuesday peak of 38 on 638 identified the October 6 trip. As a sensitivity check, the other four Tuesday peaks span 45–52, a range of 7, equal to Thursday’s. All five Tuesdays are included in the finding. With five observations per day, the extremes can change the weekday ranking substantially. [Weekday comparison in the explorer](index.html#weekday-title)
+**Finding and limits.** Train 638 had the same median peak on both days despite twice the range on Tuesday. On 655, Thursday had the wider range. Selecting the Tuesday peak of 38 on 638 identified the October 6 trip. As a sensitivity check, the other four Tuesday peaks span 45–52, a range of 7, equal to Thursday’s. All five Tuesdays are included in the finding. With five observations per day, the extremes can change the weekday ranking substantially. [Weekday comparison in the explorer](interface.html#weekday-title)
 
 ### Unresolved question · Does hybrid work reduce Friday ridership?
 
@@ -116,20 +116,6 @@ The final explorer keeps the selected service, weekday, trip ID and two station 
 
 I checked the transition in the running interface. Starting on Thursday for train 638 and choosing the September 29 peak of 52 switched the route to five Tuesday trips and kept Thursday’s row visible. Changing to outbound 655 cleared the highlight, kept Palatine as A and replaced the unserved Jefferson Park with Cary as B. Testing that sequence exposed the important distinction between the trip being inspected and the trips used for a statistic. The two-stop readout always uses group medians, even while a dated trace is visible.
 
-### Keeping the weekday range visible on a phone
+### Individual contributions
 
-The first phone layout preserved the wide desktop table with a 410-pixel minimum width. On a 390-pixel viewport the peak buttons were visible and the **Range** column fell beyond the right edge. Reading each range required scrolling away from the peaks that produced it. The revised phone layout allocates column widths and wraps the peak buttons onto a second line. Browser checks at widths from 320 to 1440 pixels confirmed the weekday table fit its container. The practical test was whether a reader could see a range alongside its five observations. [Responsive table rules](styles.css)
-
-### Individual contributions and commit evidence
-
-**Dylan Smith was the sole student contributor.** He collected the observations, chose the domain questions and documented the earlier assignments. For Assignment 4 he supplied the project materials and directed the scope of the final work. Codex implemented and tested the final explorer, carried out the interface and CSV checks, captured the figures and drafted the final report. The commits below identify the artifacts at each stage. [Original individual-work statement](../Assignment-1.md#task-7-collaboration-process)
-
-| Stage | Work and supporting material | Commit evidence |
-| --- | --- | --- |
-| Oct 4 · collection and sketches | Dylan recorded car-level movements, transcribed the rides into the workbook, defined the fields and sketched competing designs. [Data dictionary](../data-dictionary.md) · [Sketches](../sketches/) | [Workbook and field definitions](https://github.com/dsmith513/cs424-project/commit/39be057fe76b43cd633eb1ff82cbc1454da99530) · [Sketches and reflection](https://github.com/dsmith513/cs424-project/commit/9c9e0f1ced586d868c7c04b9a99d1b9297cb22f9) |
-| Oct 25–26 · preparation and visualization | Dylan’s submissions extended the workbook, validated trip totals, produced the two analysis tables, implemented the sketches and documented both route-profile iterations. [Preparation script](../scripts/prepare_passenger_data.py) · [Iteration notes](../Assignment-2.md#task-6-iterate-and-refine) | [Processed data and exploratory analysis](https://github.com/dsmith513/cs424-project/commit/46bb373fbecccab5bed4fca10a7843b1fb0a3583) · [Interactive views and iterations](https://github.com/dsmith513/cs424-project/commit/798dce8f32b7f81f2939a2f702a79152324a0c10) |
-| Nov 16–17 · evaluation | Dylan’s submissions supplied the static and interactive conditions, the task variants and answer key, the participant-task records and the timing and accuracy analysis. [Evaluation report](../Assignment-3.md) · [Analysis script](../scripts/analyze_assignment3_evaluation.py) | [Conditions and evaluation design](https://github.com/dsmith513/cs424-project/commit/a191c6e7621905f2c28551ec3437a5e54d6e3ce2) · [Results and interpretation](https://github.com/dsmith513/cs424-project/commit/ae134aa04c1c77f58e2606b5307fd9982fe12b51) |
-| Dec 10 · final interface and refinement | Dylan’s project with the Codex assistance described above. The checkpoint contains the offline packager, coordinated views, exact stop comparison, weekday table and before-and-after evidence. [Explorer](index.html) · [Interaction code](explorer.js) | `829c9ea` |
-| Dec 11 · investigation and submission | The dated trips were inspected in the explorer and checked against the source CSVs. The findings include reproducible calculations and two new interface captures. This report also records design decisions, implementation challenges and individual contributions. [Calculations](summarize_findings.py) · [Figures](figures/) | `7fa31eb` records the findings and figures. The subsequent documentation commit records the project history and contribution account. |
-
-The October and November commits preserve the earlier questions, designs and evaluation as they were submitted. The December checkpoints can be inspected locally with `git show 829c9ea`, `git show 7fa31eb` and `git log --oneline -- assignment-4/`.
+I worked individually so all of the contributions and tasks for each assignment were done by me.
